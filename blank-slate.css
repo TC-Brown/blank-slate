@@ -1,0 +1,103 @@
+:root {
+  --primary-color: #ccccff;
+  --secondary-color: #fdbfc3;
+  --accent-color: #d8d59f;
+  --pass-color: #b7e4c7;
+  --fail-color: #f4978e;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body { 
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  height: 100vh;
+  width: 100vw;
+}
+main { 
+  background: #cccccc;
+  height: 90%;
+  width: 90%;
+  margin: 5% auto;
+  padding: 1rem;
+  overflow: auto;
+  border-radius: 1rem;
+}
+.app-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-btn__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  color: #ffffff;
+  border-radius: 18px; /* Classic squircle-like app icon radius */
+  background: linear-gradient(160deg, #6366f1 0%, #4338ca 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35), /* Subtle top gloss */
+    inset 0 -2px 4px rgba(0, 0, 0, 0.18),    /* Bottom bevel */
+    0 10px 20px rgba(67, 56, 202, 0.35),     /* Colored ambient glow */
+    0 2px 6px rgba(0, 0, 0, 0.12);           /* Contact shadow */
+  transition:
+    transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+.app-btn__label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #1f2937;
+  letter-spacing: 0.01em;
+}
+
+.app-btn:hover .app-btn__icon {
+  transform: translateY(-2px) scale(1.04);
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.16),
+    0 14px 26px rgba(67, 56, 202, 0.4),
+    0 4px 10px rgba(0, 0, 0, 0.14);
+}
+
+.app-btn:active .app-btn__icon {
+  transform: scale(0.92);
+  filter: brightness(0.96);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.25),
+    0 4px 10px rgba(67, 56, 202, 0.25);
+}
+
+.app-btn:focus-visible {
+  outline: none;
+}
+
+.app-btn:focus-visible .app-btn__icon {
+  outline: 3px solid #a5b4fc;
+  outline-offset: 4px;
+}
+
+.app-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.app-btn:disabled .app-btn__icon {
+  transform: none;
+  filter: grayscale(0.4);
+}
