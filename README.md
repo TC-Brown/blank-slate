@@ -1,2 +1,2 @@
-# new-home
-Just because
+# Blank Slate
+This is only a test
